@@ -1,198 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Still Point — a yoga studio in Asheville, North Carolina</title>
-<meta name="description" content="A small yoga studio in Asheville. Twelve classes a week, drop-in $18, first class free. Demo site.">
-<link rel="preload" href="fonts/d.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:'D';src:url('fonts/d.woff2') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'B';src:url('fonts/b.woff2') format('woff2');font-weight:400;font-display:swap}
-:root{--bg:#f3f4ee;--ink:#26302a;--soft:#66716a;--rule:#d9dcd2;--accent:#7d4b3a;--onaccent:#fbf7f3;
---panel:#2f4a3a;--panelink:#eef1e9;--step:clamp(18px,4vw,26px)}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'B',Georgia,serif;font-size:17.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 var(--step)}
-h1,h2,h3,.num,.brand,.btn{font-family:'D',Georgia,serif}
-.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}
-.brand{font-weight:500;font-size:19px;letter-spacing:-.1px;text-decoration:none;line-height:1.1;text-transform:none}
-.brand em{display:block;font-style:normal;font-weight:400;font-size:12.5px;letter-spacing:.3px;color:var(--soft);margin-top:3px;text-transform:none}
-.topnav{display:flex;gap:16px;align-items:center;font-size:14.5px;color:var(--soft);flex-wrap:wrap}
-.topnav a{text-decoration:none}
-.topnav a:hover{color:var(--ink)}
-.hero{display:grid;grid-template-columns:1fr;gap:0}
-.hero-text{padding:32px 0 24px}
-.hero-ov{position:relative;margin:0 calc(-1 * var(--step))}
-.hero-ov img{width:100%;height:clamp(400px,68vh,600px);object-fit:cover;object-position:50% 45%}
-.hero-ov .ov{position:absolute;inset:auto 0 0 0;padding:26px var(--step) 22px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.84) 58%);color:#fff}
-.hero-ov h1{color:#fff;max-width:22ch;margin-bottom:12px}
-.hero-ov .lede{color:rgba(255,255,255,.9);margin-bottom:18px}
-.hero-ov .cap{position:absolute;top:10px;right:12px;padding:0;color:rgba(255,255,255,.8);font-size:11px}
-.hero-c{text-align:center;padding:36px 0 24px;max-width:780px;margin:0 auto}
-.hero-c h1,.hero-c .lede{margin-left:auto;margin-right:auto}
-.hero-c .lede{max-width:52ch}
-.hero-f{margin:0 calc(-1 * var(--step))}
-.hero-f img{width:100%;height:clamp(230px,44vh,460px);object-fit:cover;object-position:50% 45%}
-.hero-f .cap{padding-left:var(--step)}
-h1{font-size:clamp(31px,5.6vw,50px);line-height:1.04;letter-spacing:-.3px;font-weight:500;margin:0 0 18px;max-width:17ch;text-transform:none}
-.lede{font-size:18.5px;color:var(--soft);margin:0 0 24px;max-width:46ch}
-.btn{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:var(--onaccent);text-decoration:none;
-font-weight:500;font-size:16px;padding:14px 20px;border:0;cursor:pointer;text-transform:none}
-.btn:hover{filter:brightness(1.07)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
-.hero-img{display:flex;flex-direction:column;margin:0 calc(-1 * var(--step));min-height:0}
-.hero-img img{width:100%;flex:1 1 auto;min-height:260px;max-height:560px;object-fit:cover;object-position:50% 45%}
-.cap{font-size:12.5px;color:var(--soft);padding:7px var(--step) 0;font-style:italic;order:2}
-section{padding:52px 0 0}
-h2{font-size:clamp(21px,3.2vw,26px);letter-spacing:-.2px;font-weight:500;margin:0 0 8px;text-transform:none}
-.sub{color:var(--soft);margin:0 0 22px;max-width:52ch}
-.items{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
-.items li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}
-.items b{font-family:'D',Georgia,serif;font-weight:500;font-size:17px;letter-spacing:-.2px}
-.items .p{font-family:'D',Georgia,serif;font-weight:500;font-size:17px;white-space:nowrap}
-.items span:not(.p){grid-column:1/3;color:var(--soft);font-size:15.5px}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 0}
-.gallery img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
-.gallery.one{grid-template-columns:1fr}
-.gallery.one img{aspect-ratio:16/9}
-.hours{margin:0;border-top:1px solid var(--rule);max-width:520px}
-.hours div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:16px}
-.hours dt{color:var(--soft)}
-.hours dd{margin:0;font-family:'D',Georgia,serif;font-weight:500}
-.where{display:grid;grid-template-columns:1fr;gap:22px}
-.where address{font-style:normal;font-size:16.5px;line-height:1.6}
-form{margin:0;border-top:1px solid var(--rule);padding-top:20px;max-width:560px}
-.f{display:grid;gap:6px;margin-bottom:14px}
-label{font-size:14px;color:var(--soft)}
-input,textarea{font-family:inherit;font-size:16px;padding:12px 13px;border:1px solid var(--rule);background:#fff;color:var(--ink);border-radius:0}
-textarea{min-height:110px;resize:vertical}
-.ok{margin-top:14px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--panel);color:var(--panelink);font-size:15px;display:none}
-.ok.on{display:block}
-footer{padding:40px 0 90px;font-size:14px;color:var(--soft)}
-footer b{color:var(--ink);font-family:'D',Georgia,serif}
-footer a{color:var(--ink)}
-.legal{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);font-size:12px;max-width:74ch;line-height:1.55}
-.callbar{display:none}
-@media(max-width:760px){
- .hero-img img{min-height:240px;max-height:360px}
- .gallery{grid-template-columns:1fr}
- .items li{grid-template-columns:1fr auto}
- .callbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--panel);border-top:1px solid var(--rule)}
- .callbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;color:var(--panelink);text-decoration:none;font-family:'D',Georgia,serif;font-weight:500;font-size:17px;white-space:nowrap}
- .callbar span{font-family:'B',Georgia,serif;font-weight:400;font-size:12px;opacity:.75}
-}
-@media(min-width:900px){
- .hero{grid-template-columns:1fr 1fr;align-items:stretch}
- .hero-text{padding:56px 46px 46px 0}
- .hero-img{margin-right:calc(-1 * max(var(--step), (100vw - 1100px)/2))}
- .hero-img img{min-height:520px;max-height:620px}
- .where{grid-template-columns:1fr 1fr}
- .enq{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
- .enq form{margin:0;border-top:0;padding-top:0;max-width:none}
- .hero.rev{grid-template-columns:.95fr 1.05fr}
- .hero.rev .hero-img{margin-right:0;margin-left:calc(-1 * max(var(--step), (100vw - 1100px)/2))}
-}
-@media(max-width:400px){.callbar a{font-size:15.5px;gap:6px}.callbar span{font-size:11px}}
-</style>
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Still Point — a small yoga room on Lexington Avenue, Asheville</title>
+<meta name="description" content="Still Point is a yoga studio at 77 Lexington Avenue in Asheville, North Carolina. Twelve classes a week, mats provided, drop in or buy a block of ten.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f1ece4'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%235d7358'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="s.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="#top">Still Point<em>Asheville, North Carolina</em></a>
-    <nav class="topnav"><a href="#what">Classes</a><a href="#visit">Visit</a><a href="tel:+18285550163">(828) 555-0163</a></nav>
-  </header>
 
-  <div id="top"></div>
-  <div class="hero-c"><h1>A quiet room, twelve times a week</h1><p class="lede">A small studio off Lexington Avenue with room for fourteen mats. Slow classes, strong classes, and a teacher who knows your name by the second visit.</p><a class="btn" href="#enquire">Book a mat</a></div>
-  <figure class="hero-f"><img src="img/hero.jpg" alt="A yoga class in a bright studio with tall windows"><figcaption class="cap">Demo image, Pexels License.</figcaption></figure>
+<header class="top">
+  <span class="mark">Still Point</span>
+  <a class="tel" href="tel:+18285550163">(828) 555-0163</a>
+</header>
 
+<section class="hero">
+  <h1>A quiet room,<br>twelve times<br>a week.</h1>
+  <p class="lede">One room on Lexington Avenue, twelve mats, no mirrors. Come as you are, leave your phone in the box by the door.</p>
+</section>
 
-  <section id="what">
-    <h2>Classes</h2>
-    <p class="sub">Drop in for any class, or buy a block of ten. First class is free for anyone new.</p>
-    <ul class="items">
-      <li><b>Slow morning</b><span class="p">$18</span><span>Every weekday, 7am. Gentle, forty-five minutes.</span></li>
-      <li><b>Strong flow</b><span class="p">$18</span><span>Mon, Wed, Fri, 6pm. Seventy-five minutes.</span></li>
-      <li><b>Restorative</b><span class="p">$18</span><span>Tuesday and Thursday, 8pm. Bolsters, candles.</span></li>
-      <li><b>One to one</b><span class="p">$70</span><span>By arrangement, at the studio.</span></li>
-      <li><b>Block of ten</b><span class="p">$150</span><span>Any classes, three months.</span></li>
-    </ul>
-  </section>
-  <section>
-    <div class="gallery">
-      <img src="img/a.jpg" alt="Three students on mats against the wall" loading="lazy">
-      <img src="img/b.jpg" alt="The studio between classes" loading="lazy">
-    </div>
-  </section>
+<figure class="arch">
+  <img src="img/studio.jpg" alt="Rolled mats and folded blankets stacked on a wooden bench against a pale wall." width="1600" height="1149">
+</figure>
 
-  <section id="visit">
-    <h2>Hours and where to find us</h2>
+<section class="classes" id="classes">
+  <p class="label">Classes</p>
+  <ul class="rows">
+    <li><span class="dot" aria-hidden="true"></span><span class="n">Slow morning</span><span class="d">Six thirty, forty five minutes, before the day gets loud.</span><span class="p">$18</span></li>
+    <li><span class="dot" aria-hidden="true"></span><span class="n">Strong flow</span><span class="d">An hour, warm room, some effort.</span><span class="p">$18</span></li>
+    <li><span class="dot" aria-hidden="true"></span><span class="n">Restorative</span><span class="d">Bolsters, blankets, very little movement.</span><span class="p">$18</span></li>
+    <li><span class="dot" aria-hidden="true"></span><span class="n">One to one</span><span class="d">An hour alone with a teacher, any level.</span><span class="p">$70</span></li>
+    <li><span class="dot" aria-hidden="true"></span><span class="n">Block of ten</span><span class="d">Any class, no expiry, shareable with one other person.</span><span class="p">$150</span></li>
+  </ul>
+  <p class="fine">Mats, blocks and blankets are here. Wear what you can move in. First class is free if you have not been before.</p>
+</section>
+
+<section class="visit" id="visit">
+  <h2>Hours and where to find us</h2>
+  <div class="grid">
+    <dl class="hours">
+      <div><dt>Monday to Friday</dt><dd>6:30am – 9pm</dd></div>
+      <div><dt>Saturday</dt><dd>8am – 1pm</dd></div>
+      <div><dt>Sunday</dt><dd>9am – 12pm</dd></div>
+    </dl>
     <div class="where">
-      <div>
-        <dl class="hours">
-          <div><dt>Monday–Friday</dt><dd>6:30am – 9pm</dd></div>
-          <div><dt>Saturday</dt><dd>8am – 1pm</dd></div>
-          <div><dt>Sunday</dt><dd>9am – 12pm</dd></div>
-        </dl>
-      </div>
-      <div>
-        <address>
-          <b>Still Point</b><br>
-          77 Lexington Avenue, Asheville, NC 28801<br>
-          <a href="tel:+18285550163">(828) 555-0163</a><br>
-          <a href="mailto:guassimimohamed35@gmail.com">guassimimohamed35@gmail.com</a>
-        </address>
-        <p class="sub" style="margin-top:14px">Up the stairs beside the bookshop, one block from Lexington. Mats and props are here; bring water.</p>
-      </div>
+      <p class="addr">77 Lexington Avenue<br>Asheville, North Carolina 28801</p>
+      <p><a href="tel:+18285550163">(828) 555-0163</a></p>
+      <p><a href="mailto:hello@stillpoint.example?subject=Class">hello@stillpoint.example</a></p>
+      <p class="fine">Up the stairs beside the bookshop. Street parking after six, the lot on College Street before that.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="enquire">
-   <div class="enq">
-    <div><h2>Book a mat</h2>
-    <p class="sub">Tell us which class and which day. We hold the mat until you arrive.</p></div>
-    <form id="f" novalidate>
-      <div class="f"><label for="n">Your name</label><input id="n" name="name" autocomplete="name" required></div>
-      <div class="f"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
-      <div class="f"><label for="m">What do you need?</label><textarea id="m" name="message" required></textarea></div>
-      <button class="btn" type="submit">Reserve a mat</button>
-      <p class="ok" id="ok">Thanks, <span id="who">friend</span>. Your email app should open with the message ready to send to guassimimohamed35@gmail.com. If nothing opened, <a id="mlink" href="mailto:guassimimohamed35@gmail.com">use this link</a>.</p>
-    </form>
-   </div>
-  </section>
+<footer class="foot">
+  <p class="fmark">Still Point</p>
+  <p class="fine">A sample page built as a design example. The studio, the prices and the photograph are for demonstration only.</p>
+</footer>
 
-  <footer>
-    <div><b>Still Point</b> · 77 Lexington Avenue, Asheville, NC 28801 · <a href="tel:+18285550163">(828) 555-0163</a></div>
-    <p class="legal">Demo site for a fictional studio, built as a portfolio piece. No real business is represented. Photography from Pexels under the Pexels License; see CREDITS.md. Enquiries from this page reach the studio that built it.</p>
-  </footer>
-</div>
-
-<div class="callbar"><a href="tel:+18285550163">(828) 555-0163 <span>7 days</span></a></div>
-
-<script>
-(function(){
-  var f=document.getElementById('f');
-  f.addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var n=document.getElementById('n').value.trim(),
-        e=document.getElementById('e').value.trim(),
-        m=document.getElementById('m').value.trim();
-    if(!n||!e||!m){ f.querySelector('input:invalid,textarea:invalid')||alert('Please fill in your name, email and message.'); return; }
-    var subject=encodeURIComponent('Class booking');
-    var body=encodeURIComponent('Name: '+n+'\nEmail: '+e+'\n\n'+m);
-    var href='mailto:guassimimohamed35@gmail.com?subject='+subject+'&body='+body;
-    document.getElementById('who').textContent=n;
-    document.getElementById('mlink').href=href;
-    document.getElementById('ok').classList.add('on');
-    window.location.href=href;
-  });
-})();
-</script>
 </body>
 </html>
